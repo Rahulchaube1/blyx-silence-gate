@@ -1,0 +1,27 @@
+{
+  "silence_gate_start": {
+    "prefix": "silence_gate_start",
+    "body": "silence_gate_start()",
+    "description": "Silence Gate \u00b7 Use separate open and close amplitude thresholds to prevent chatter in an audio gate."
+  },
+  "silence_gate_step": {
+    "prefix": "silence_gate_step",
+    "body": "silence_gate_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Silence Gate \u00b7 Use separate open and close amplitude thresholds to prevent chatter in an audio gate."
+  },
+  "silence_gate_command": {
+    "prefix": "silence_gate_command",
+    "body": "silence_gate_command(${1:snapshot})",
+    "description": "Silence Gate \u00b7 Use separate open and close amplitude thresholds to prevent chatter in an audio gate."
+  },
+  "silence_gate_replay": {
+    "prefix": "silence_gate_replay",
+    "body": "silence_gate_replay(${1:events}, ${2:values})",
+    "description": "Silence Gate \u00b7 Use separate open and close amplitude thresholds to prevent chatter in an audio gate."
+  },
+  "Import silence_gate": {
+    "prefix": "use_silence_gate",
+    "body": "use vendor::silence_gate::silence_gate;",
+    "description": "Import the installed Silence Gate module"
+  }
+}

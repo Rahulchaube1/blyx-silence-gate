@@ -1,0 +1,5 @@
+set_open_level
+mute
+open_gate
+pass_audio
+close_gate

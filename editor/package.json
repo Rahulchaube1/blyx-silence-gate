@@ -1,0 +1,28 @@
+{
+  "name": "blyx-silence-gate",
+  "displayName": "Silence Gate for Blyx",
+  "publisher": "RahulChaube",
+  "version": "0.1.1",
+  "description": "Use separate open and close amplitude thresholds to prevent chatter in an audio gate.",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "icon": "icon.png",
+  "homepage": "https://nest.blyx-lang.space/packages/silence_gate.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-silence-gate.git"
+  },
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets.json"
+      }
+    ]
+  }
+}
