@@ -2,7 +2,7 @@
   "name": "blyx-silence-gate",
   "displayName": "Silence Gate for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Use separate open and close amplitude thresholds to prevent chatter in an audio gate.",
   "license": "MIT",
   "engines": {

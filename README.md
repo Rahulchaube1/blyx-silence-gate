@@ -1,10 +1,12 @@
 # Silence Gate
 
-![Package logo](vendor/silence_gate/assets/logo.png)
+![Emperor penguin](vendor/silence_gate/assets/logo.png)
 
 Use separate open and close amplitude thresholds to prevent chatter in an audio gate.
 
-Audio, images and video · framework · 0.1.1
+Audio, images and video · framework · 0.1.2
+
+Framework bird: Emperor penguin.
 
 ## Drive the workflow
 
@@ -37,10 +39,10 @@ Run `blyxc native-run main.blyx` to reproduce `expected.txt`. Run `blyxc native-
 ## Try the published project
 
 ```sh
-nest demo silence_gate@0.1.1
+nest demo silence_gate@0.1.2
 blyxc native-run silence_gate-demo/main.blyx
 ```
 
-Install with `nest add silence_gate@0.1.1` and import `vendor::silence_gate::silence_gate`.
+Install with `nest add silence_gate@0.1.2` and import `vendor::silence_gate::silence_gate`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
