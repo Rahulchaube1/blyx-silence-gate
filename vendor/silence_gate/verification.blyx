@@ -1,0 +1,57 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use silence_gate;
+
+pub fn silence_gate_verify_install() -> i64 {
+    let mut state = silence_gate_start();
+    state = silence_gate_step(state, "configure", 10.0);
+    if (silence_gate_command(state)) != "set_open_level" { return 1; }
+    state = silence_gate_step(state, "sample", 9.0);
+    if (silence_gate_command(state)) != "mute" { return 2; }
+    state = silence_gate_step(state, "sample", 10.0);
+    if (silence_gate_command(state)) != "open_gate" { return 3; }
+    state = silence_gate_step(state, "sample", 6.0);
+    if (silence_gate_command(state)) != "pass_audio" { return 4; }
+    state = silence_gate_step(state, "sample", 5.0);
+    if (silence_gate_command(state)) != "close_gate" { return 5; }
+    if (len(silence_gate_step([], "bad", 0.0))) != 0 { return 6; }
+    if (silence_gate_command(silence_gate_step(silence_gate_start(), "unrecognized", 0.0))) != "reject" { return 7; }
+    if (len(silence_gate_replay(args_new(), [1]))) != 0 { return 8; }
+    let mut events = args_new();
+    events = args_push(events, "configure");
+    events = args_push(events, "sample");
+    events = args_push(events, "sample");
+    events = args_push(events, "sample");
+    events = args_push(events, "sample");
+    if (silence_gate_command(silence_gate_replay(events, [10, 9, 10, 6, 5]))) != "close_gate" { return 9; }
+    let branch_0 = silence_gate_step([0, 0, 0], "configure", 2.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 2.0 && silence_gate_command(branch_0) == "set_open_level") != true { return 10; }
+    let branch_1 = silence_gate_step([1, 0, 0], "sample", 0.0);
+    if (at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && silence_gate_command(branch_1) == "open_gate") != true { return 11; }
+    let branch_2 = silence_gate_step([1, 1, 0], "sample", 0.0);
+    if (at(branch_2, 0) == 1.0 && at(branch_2, 1) == 1.0 && silence_gate_command(branch_2) == "mute") != true { return 12; }
+    let branch_3 = silence_gate_step([2, 0, 0], "sample", 0.0);
+    if (at(branch_3, 0) == 1.0 && at(branch_3, 1) == 0.0 && silence_gate_command(branch_3) == "close_gate") != true { return 13; }
+    let branch_4 = silence_gate_step([2, 0, 0], "sample", 1.0);
+    if (at(branch_4, 0) == 2.0 && at(branch_4, 1) == 0.0 && silence_gate_command(branch_4) == "pass_audio") != true { return 14; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn silence_gate_check_name(code: i64) -> str {
+    if code == 1 { return "configure 10.0: set_open_level"; }
+    if code == 2 { return "sample 9.0: mute"; }
+    if code == 3 { return "sample 10.0: open_gate"; }
+    if code == 4 { return "sample 6.0: pass_audio"; }
+    if code == 5 { return "sample 5.0: close_gate"; }
+    if code == 6 { return "len(silence_gate_step([], \"bad\", 0.0))"; }
+    if code == 7 { return "silence_gate_command(silence_gate_step(silence_gate_start(), \"unrecognized\", 0.0))"; }
+    if code == 8 { return "len(silence_gate_replay(args_new(), [1]))"; }
+    if code == 9 { return "silence_gate_command(silence_gate_replay(events, [10, 9, 10, 6, 5]))"; }
+    if code == 10 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 2.0 && silence_gate_command(branch_0) == \"set_open_level\""; }
+    if code == 11 { return "at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && silence_gate_command(branch_1) == \"open_gate\""; }
+    if code == 12 { return "at(branch_2, 0) == 1.0 && at(branch_2, 1) == 1.0 && silence_gate_command(branch_2) == \"mute\""; }
+    if code == 13 { return "at(branch_3, 0) == 1.0 && at(branch_3, 1) == 0.0 && silence_gate_command(branch_3) == \"close_gate\""; }
+    if code == 14 { return "at(branch_4, 0) == 2.0 && at(branch_4, 1) == 0.0 && silence_gate_command(branch_4) == \"pass_audio\""; }
+    ""
+}
