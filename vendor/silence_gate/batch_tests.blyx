@@ -1,0 +1,23 @@
+use std::cli;
+use silence_gate;
+use batch;
+
+fn main() {
+    let first = silence_gate_replay_chunk(silence_gate_start(), args_push(args_push(args_new(), "configure"), "unrecognized"), [10.0, 0]);
+    let checkpoint = silence_gate_resume(first);
+    let tail = silence_gate_replay_chunk(checkpoint, args_push(args_push(args_push(args_push(args_new(), "sample"), "sample"), "sample"), "sample"), [9.0, 10.0, 6.0, 5.0]);
+    if at(first, 0) != 1.0 || at(first, 1) != 1.0 || silence_gate_command(checkpoint) != "set_open_level" { process_exit(1); }
+    if at(tail, 0) != 0.0 || at(tail, 1) != 4.0 { process_exit(2); }
+    let expected = silence_gate_replay(args_push(args_push(args_push(args_push(args_push(args_new(), "configure"), "sample"), "sample"), "sample"), "sample"), [10.0, 9.0, 10.0, 6.0, 5.0]);
+    let recovered = silence_gate_resume(tail);
+    if len(recovered) != 3 || silence_gate_command(recovered) != "close_gate" { process_exit(3); }
+    let mut i = 0;
+    while i < 3 { if at(expected, i) != at(recovered, i) { process_exit(4); } i += 1; }
+    let empty = silence_gate_replay_chunk(checkpoint, args_new(), []);
+    if at(empty, 0) != 0.0 || at(empty, 1) != 0.0 || silence_gate_command(silence_gate_resume(empty)) != "set_open_level" { process_exit(5); }
+    if at(silence_gate_replay_chunk(checkpoint, args_new(), [1]), 0) != 2.0 { process_exit(6); }
+    if at(silence_gate_replay_chunk([], args_new(), []), 0) != 3.0 { process_exit(7); }
+    if len(silence_gate_resume([0, 0, -1, 0, 0])) != 0 || len(silence_gate_resume([7, 0, 0, 0, 0])) != 0 { process_exit(8); }
+    let refused = silence_gate_replay_chunk(silence_gate_start(), args_push(args_new(), "unrecognized"), [0]);
+    if at(refused, 0) != 1.0 || at(refused, 1) != 0.0 { process_exit(9); }
+}
